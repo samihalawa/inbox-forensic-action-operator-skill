@@ -11,11 +11,11 @@ Turn one completed job conversation into one coherent, selection-focused package
 1. every Pocket AI recording or fragment for the exact meeting is identified by native recording ID, canonically renamed, reconciled with the correct calendar event or an evidenced `not applicable` state, reloaded and read back, and synchronized with the correct Twenty opportunity;
 2. for a hiring process, the exact LinkedIn job opportunity is found, its canonical URL and `jobPostingId` become the opportunity key, and every meeting/Twenty/email record is linked back to it; for a genuine non-LinkedIn client opportunity, the absence is recorded without forcing a job match;
 3. the requested final artifact—a role-specific resume, technical dossier, proposal, or compact professional profile—is produced, downloaded, and visually verified;
-4. zero or one stage-appropriate follow-up draft: create or update one in the existing native thread with the exact final files visibly attached only when a requested deliverable, correction, due follow-up, or explicit next action justifies contact; otherwise record `waiting_on_employer` and create no chase;
-5. when contact is justified, one concise email/LinkedIn/WhatsApp-ready message summarizes the strongest fit or commercial value, proposed or agreed terms, and next step;
+4. zero or one stage-appropriate follow-up message: send directly in the existing native thread with the exact final files attached (after duplicate check and `preflight-critic` PASS review) only when a requested deliverable, correction, due follow-up, or explicit next action justifies contact; otherwise record `waiting_on_employer` and create no chase;
+5. when contact is justified, one concise email/LinkedIn/WhatsApp message summarizes the strongest fit or commercial value, proposed or agreed terms, and next step;
 6. one internal opportunity summary records identity, requirements, meeting signals, status, and who owes the next action.
 
-Default outbound work to draft-only unless the current request already authorizes the exact send or a defined batch containing it. Never invent a message merely because a meeting occurred: when the recruiter or employer owes the next action and requested nothing further, record the waiting state and do not draft or send a chase.
+Send justified follow-ups end to end (unless the user explicitly asks for `draft-only`). Never invent a message merely because a meeting occurred: when the recruiter or employer owes the next action and requested nothing further, record the waiting state and do not draft or send a chase.
 
 For a hiring process, prepare or refresh the resume. For a tutoring, consulting, sales, or other client conversation, produce the artifact the buyer actually needs—normally a proposal, scope, pricing options, or compact expert profile—and do not manufacture a job CV. The external follow-up must match the current stage. A recruiter may have asked for a CV, an RTR confirmation, a technical dossier, references, right-to-work evidence, a questionnaire, or nothing further. Do not turn every completed call into an unsolicited resume chase.
 
@@ -205,8 +205,8 @@ Use the existing native manual Opportunity workflow before building anything new
 - Trigger one exact Opportunity manually first. Do not attach this flow to every recording or message and do not create a second workflow for the same outcome.
 - Generate only from the canonical CV and current Opportunity/Person/Company/evidence context. Persist the final resume into the existing Opportunity `AI Resume Draft` field and read it back.
 - Keep the one existing PDF Logic Function only while the native file step depends on it. Do not create another renderer, app, service, or scratch-file pipeline.
-- Use `DRAFT_EMAIL`, never send, and attach the generated opportunity-specific PDF. AI text alone and a static attachment do not satisfy the deliverable.
-- After each run, verify the run completed, the Opportunity field changed as expected, exactly one current unsent draft exists when contact is justified, and Gmail read-back proves recipient, subject, body, thread ID, exact filename, MIME type, attachment size, and `DRAFT` state.
+- Attach the generated opportunity-specific PDF (`DRAFT_EMAIL` if preparing via the Twenty workflow step, then send directly after `preflight-critic` PASS verification unless the user explicitly requested draft-only). AI text alone and a static attachment do not satisfy the deliverable.
+- After each run, verify the run completed, the Opportunity field changed as expected, and Gmail read-back proves recipient, subject, body, thread ID, exact filename, MIME type, attachment size, and final `SENT` (or explicitly requested `DRAFT`) state.
 - If no requested deliverable, correction, due follow-up, or explicit next action justifies contact, do not run the draft-producing workflow; preserve `waiting_on_employer` and create no chase.
 - If the current API refuses workflow mutation, retain the already-active version and report the exact mutation boundary. Do not create a parallel service or force browser automation.
 
@@ -453,18 +453,18 @@ Read back:
 - draft state and updated timestamp.
 - whether an earlier sent attachment was superseded and how the correction is expressed.
 
-Keep `draft`, `sent`, and `delivered` separate. Never send without explicit current authorization or standing batch authority. If no message is due, preserve `waiting_on_employer` instead of creating a draft.
+Keep `draft`, `sent`, and `delivered` separate. Send directly after duplicate and `preflight-critic` PASS verification (unless the user explicitly requested `draft-only`). If no message is due, preserve `waiting_on_employer` instead of creating a draft.
 
 ## 8. Produce The Concise Recruiter Message
 
-When a requested deliverable, correction, due follow-up, or explicit next action justifies contact, prepare one 4–8 line LinkedIn/WhatsApp-ready message that:
+When a requested deliverable, correction, due follow-up, or explicit next action justifies contact, send one 4–8 line LinkedIn/WhatsApp/email message that:
 
-- confirms the tailored resume is ready and the email draft contains it;
+- confirms the tailored resume is attached;
 - summarizes the top 3–5 match points;
 - confirms availability and the agreed next step;
 - uses the established CV link only when appropriate.
 
-Do not send it without explicit authorization or standing batch authority. It must match the resume and email exactly. When no contact is justified, omit the message and report `waiting_on_employer`; do not manufacture a template for activity.
+Ensure it passes `preflight-critic` and matches the resume and email facts exactly. When no contact is justified, omit the message and report `waiting_on_employer`; do not manufacture a template for activity.
 
 Also produce an internal one-screen opportunity summary:
 
