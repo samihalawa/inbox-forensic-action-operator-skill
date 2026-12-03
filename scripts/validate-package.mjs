@@ -16,7 +16,6 @@ const requiredFiles = [
   'references/overlays/opportunity.md',
   'references/stakes-ledger.md',
   'references/adapters/email.md',
-  'references/adapters/crm.md',
   'references/adapters/meetings.md',
   'references/adapters/whatsapp.md',
   'references/adapters/forms.md',
@@ -67,8 +66,8 @@ for (const phrase of [
   'export_application_snapshot', 'both inbound and outbound', 'current native sources',
 ]) if (!linkedinExportAdapter.includes(phrase)) errors.push(`LinkedIn export adapter missing invariant: ${phrase}`);
 for (const phrase of [
-  'Context-check sequence', 'Twenty two-wave retrieval', 'messageParticipants -> messages -> messageThreads',
-  'Calendar Events do not directly own', 'Context-checking is an execution precondition',
+  'Context-check sequence', 'Two-wave native retrieval', 'resolve seed native IDs',
+  'Calendar events do not own', 'Context-checking is an execution precondition',
 ]) if (!contextGraph.includes(phrase)) errors.push(`Context graph missing invariant: ${phrase}`);
 for (const phrase of [
   'Pocket canonicalization is a required component', 'waiting_on_employer', 'one internal opportunity summary',
@@ -128,14 +127,14 @@ const requiredScenarioIds = [
   'ROUTE-COVERAGE', 'ROUTE-ENTITY-STATUS', 'ROUTE-ATTENTION', 'ROUTE-DELIVERY', 'ROUTE-RECOVERY',
   'ADAPTER-STOP', 'ADJACENT-WINDOW-FREEZE', 'ADJACENT-WINDOW-MERGE', 'PARTIAL-UNION',
   'DOTENV-NAMED-KEYS', 'MAIL-IDENTITY-BINDING', 'MAIL-CURSORLESS-ENUMERATION', 'MAIL-DRAFT-NOT-SENT',
-  'MAIL-SEND-PROOF', 'TWENTY-AUDIT-ALLOWLIST', 'TWENTY-FAILURE-TAXONOMY', 'BROWSER-OF-MANY',
+  'MAIL-SEND-PROOF', 'AUDIT-NO-WRITE-ALLOWLIST', 'ROUTE-FAILURE-TAXONOMY', 'BROWSER-OF-MANY',
   'BROWSER-AUTH-SEPARATION', 'GOWA-CURRENT-DEVICES', 'GOWA-RAW-JID', 'GOWA-ACTUAL-OFFSET',
   'GOWA-DEFICIT-BACKFILL', 'GOWA-RECENCY-CONTRADICTION', 'GOWA-CROSS-DEVICE-DEDUPE',
   'GOWA-MEDIA-SEMANTICS', 'MEETING-SELF-REPORT', 'MEETING-PROVIDER-PROOF', 'PROVIDER-ALERT',
   'FAILURE-ORIGIN', 'AUDIT-NO-MUTATION', 'AMBIGUOUS-MUTATION', 'LIVE-SEND-AUTHORITY',
   'MISSING-MUTATION-SCOPE', 'MAIL-HALF-OPEN-DST', 'MAIL-ID-NAMESPACE', 'MAIL-THREAD-CAP',
   'MAIL-BOUNCE-LAYER', 'MEETING-CANCELLATION', 'MEETING-INTERVAL-BINDING', 'ATTACHMENT-GATE',
-  'FORM-STATE-LAYERS', 'OPPORTUNITY-NO-INFERENCE', 'CRM-OBJECT-IDENTITY', 'INCIDENT-GROUPING',
+  'FORM-STATE-LAYERS', 'OPPORTUNITY-NO-INFERENCE', 'OPPORTUNITY-IDENTITY', 'INCIDENT-GROUPING',
   'NUMBER-TYPE-ASOF', 'ASSERTION-REVISION', 'SUCCESS-FAILURE-ASYMMETRY', 'CHANNEL-ESCALATION', 'SECRET-NONPERSISTENCE',
   'TEMPORAL-PROVENANCE-FIVE', 'ENTITY-CONFLICT', 'PHONE-IDENTITY', 'MONEY-PROVENANCE',
   'PROVIDER-NOTICE-ASOF', 'FINAL-DELTA-SWEEP',
@@ -146,7 +145,7 @@ const requiredScenarioIds = [
   'CONTEXT-GRAPH-TWO-WAVE', 'POST-INTERVIEW-WAIT',
   'OPPORTUNITY-TRUTH-FULL', 'OPPORTUNITY-CRITICAL-LOSS', 'OPPORTUNITY-CONVERGENCE',
   'TTS-ENGLISH-FULL', 'TTSC-CHINESE-PROGRESS',
-  'CRM-FIRST-STALE-OVERLAY', 'EMAIL-FOLDER-NOT-PIPELINE', 'DATE-DECAY-NO-INFERENCE',
+  'STALE-LABEL-OVERLAY', 'EMAIL-FOLDER-NOT-PIPELINE', 'DATE-DECAY-NO-INFERENCE',
   'SAME-COMPANY-ROLE-SEPARATION',
   'EMAIL-TRIAGE-NO-CALENDAR', 'EMAIL-ENVELOPE-ARRIVAL', 'EMAIL-CACHE-WATERMARK',
   'EMAIL-TOPIC-100PCT-REDACT', 'EMAIL-DIRECTION-SERVICE-ALERT', 'EMAIL-MIME-MOJIBAKE-REPAIR',
@@ -178,7 +177,7 @@ const scenarioById = new Map(scenarios.map((row) => [row[0], row]));
 const criticalExpectations = [
   ['PARTIAL-UNION', 5, 'partial'],
   ['MAIL-DRAFT-NOT-SENT', 6, 'drafted'],
-  ['TWENTY-AUDIT-ALLOWLIST', 5, 'blocked'],
+  ['AUDIT-NO-WRITE-ALLOWLIST', 5, 'blocked'],
   ['BROWSER-OF-MANY', 5, 'partial'],
   ['GOWA-ACTUAL-OFFSET', 5, 'partial'],
   ['MEETING-SELF-REPORT', 6, 'user_reported_completed'],

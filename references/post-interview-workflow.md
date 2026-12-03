@@ -1,6 +1,6 @@
 # Post-Interview Opportunity Module
 
-Load this module after the core context graph is reconstructed when a completed or attempted conversation requires recording, calendar, CRM, artifact, or follow-up work.
+Load this module after the core context graph is reconstructed when a completed or attempted conversation requires recording, calendar, artifact, or follow-up work.
 
 ## Post-Interview Sync, Transcript, Tailored Resume & Follow-Up
 
@@ -8,8 +8,8 @@ Load this module after the core context graph is reconstructed when a completed 
 
 Turn one completed job conversation into one coherent, selection-focused package:
 
-1. every Pocket AI recording or fragment for the exact meeting is identified by native recording ID, canonically renamed, reconciled with the correct calendar event or an evidenced `not applicable` state, reloaded and read back, and synchronized with the correct Twenty opportunity;
-2. for a hiring process, the exact LinkedIn job opportunity is found, its canonical URL and `jobPostingId` become the opportunity key, and every meeting/Twenty/email record is linked back to it; for a genuine non-LinkedIn client opportunity, the absence is recorded without forcing a job match;
+1. every Pocket AI recording or fragment for the exact meeting is identified by native recording ID, canonically renamed, reconciled with the correct calendar event or an evidenced `not applicable` state, reloaded and read back, and bound to the correct opportunity identity;
+2. for a hiring process, the exact LinkedIn job opportunity is found, its canonical URL and `jobPostingId` become the opportunity key, and every meeting, message, and email record is linked back to it; for a genuine non-LinkedIn client opportunity, the absence is recorded without forcing a job match;
 3. the requested final artifact—a role-specific resume, technical dossier, proposal, or compact professional profile—is produced, downloaded, and visually verified;
 4. zero or one stage-appropriate follow-up message: send directly in the existing native thread with the exact final files attached (after duplicate check and `preflight-critic` PASS review) only when a requested deliverable, correction, due follow-up, or explicit next action justifies contact; otherwise record `waiting_on_employer` and create no chase;
 5. when contact is justified, one concise email/LinkedIn/WhatsApp message summarizes the strongest fit or commercial value, proposed or agreed terms, and next step;
@@ -23,12 +23,12 @@ For a hiring process, prepare or refresh the resume. For a tutoring, consulting,
 
 ### Context-check first, then act autonomously
 
-- Before any recruiter-facing draft, follow-up, or send, reconstruct current state from the canonical CRM, Gmail Sent/Drafts, Calendar, and the full thread — never from the newest message, an unread flag, a leftover draft, or a prior summary. Drafted ≠ sent; "attached" ≠ attachment present; an old unanswered inbound ≠ the user owes action; a later interview, submission, or explicit user correction supersedes apparent state.
+- Before any recruiter-facing draft, follow-up, or send, reconstruct current state from Gmail including Sent/Drafts, Calendar, LinkedIn, GOWA/WhatsApp, the provider pages, and the full thread — never from the newest message, an unread flag, a leftover draft, or a prior summary. Drafted ≠ sent; "attached" ≠ attachment present; an old unanswered inbound ≠ the user owes action; a later interview, submission, or explicit user correction supersedes apparent state.
 - Re-derive state on every run instead of trusting the previous one; re-verify immediately before and after each mutation. After two unanswered ordinary messages, escalate through a different channel, never a third identical email.
 
 ### Programmatic-first, browser only when required
 
-- Prefer native provider connectors, the Twenty API, stable IDs, and direct read-back for Pocket, Twenty, Gmail, Calendar, and GOWA. These are the default route for reconciliation, workflow execution, draft verification, and attachment metadata.
+- Prefer native provider connectors, stable IDs, and direct read-back for Pocket, Gmail, Calendar, LinkedIn, and GOWA. These are the default route for reconciliation, workflow execution, draft verification, and attachment metadata.
 - Use the in-app Browser only when the exact step exists only in an authenticated UI, such as LinkedIn's job-specific AI resume controls, or when the user explicitly requests visual UI proof.
 - Respect a current no-browser instruction. Complete every API/native portion independently and report only the exact UI-only remainder instead of blocking the workflow or substituting another browser controller.
 - Never use browser automation merely to compensate for an unprobed API contract. Inspect the current schema or provider response first.
@@ -39,7 +39,7 @@ For a hiring process, prepare or refresh the resume. For a tutoring, consulting,
 - Inventory every recording in the scoped opportunity before renaming anything. Deduplicate only by Pocket's native recording ID; similar titles, timestamps, durations, or transcript phrases do not prove duplication.
 - If the user scopes a day, recruiter, company, or opportunity containing several recordings, sweep every record bound by the same opportunity identity and meeting interval or date. Do not include another meeting merely because it has a nearby timestamp or the same recruiter/company.
 - A title update, save acknowledgement, home-list label, or generated insight is not proof. Reload the authoritative recording view and read back the persisted title and calendar state for every changed recording. Open the Home/search result and verify the recording URL or native ID.
-- Track Pocket independently from the Twenty, artifact, and draft components. A Pocket limitation blocks the Pocket component and therefore the overall workflow from being fully complete, but independently verified Twenty, resume/proposal, and draft outputs may still be reported as complete components.
+- Track Pocket independently from the calendar, artifact, and draft components. A Pocket limitation blocks the Pocket component and therefore the overall workflow from being fully complete, but independently verified calendar, resume/proposal, and draft outputs may still be reported as complete components.
 
 ### No generation scripts or scratch files
 
@@ -53,9 +53,9 @@ For a hiring process, prepare or refresh the resume. For a tutoring, consulting,
 ### Canonical LinkedIn job binding
 
 - The exact LinkedIn Jobs URL and numeric `jobPostingId` are the canonical identifiers for the opportunity whenever a matching LinkedIn posting exists.
-- Resolve them before tailoring and before finalizing Pocket, Calendar, Twenty, or Gmail records.
+- Resolve them before tailoring and before finalizing Pocket, Calendar, or Gmail records.
 - Normalize the saved job link to a stable LinkedIn Jobs URL, for example `https://www.linkedin.com/jobs/view/<JOB_POSTING_ID>/`, while also preserving the original recruiter-shared URL when it provides attribution.
-- Use the same `jobPostingId` everywhere. Never let Pocket, Calendar, Twenty, Gmail, and the resume flow point at different or similarly titled postings.
+- Use the same `jobPostingId` everywhere. Never let Pocket, Calendar, Gmail, and the resume flow point at different or similarly titled postings.
 - Backfill the canonical LinkedIn job URL and `jobPostingId` into every relevant opportunity surface that supports notes, descriptions, URLs, or source fields.
 - Do not paste the raw URL into a human-readable title when a dedicated notes/source/URL field exists.
 - If the posting is unavailable or removed, retain the last exact LinkedIn URL and job ID and record that state. Never replace it with a live but different job.
@@ -68,11 +68,11 @@ Before drafting, create an internal current-truth table with:
 `recruiter/agency | employer/end client | role | location | work model | duration | rate/compensation | stage | requested deliverables | promised deadline | sender mailbox | current ball in court`
 
 - Keep recruiter/agency, implementation partner, and end client as separate fields. A subject line or first call can name the wrong client.
-- Reconcile every later correction in the recruiter thread, transcript, calendar, LinkedIn, and Twenty. The newest explicit correction from the responsible party wins; preserve the superseded value internally rather than blending both into public copy.
+- Reconcile every later correction in the recruiter thread, transcript, calendar, LinkedIn, and WhatsApp. The newest explicit correction from the responsible party wins; preserve the superseded value internally rather than blending both into public copy.
 - Do not carry a location, rate, work model, client, duration, certification, named technology, or project from another opportunity merely because the role title is similar.
 - When authoritative sources still conflict, do not guess. Use only the confirmed common facts in public copy and record the unresolved term internally.
 - Falsify the selected opportunity by searching for another active process with the same recruiter, agency, client, role family, or email subject before binding the transcript or CV.
-- Treat the user's latest explicit identity correction as authoritative after matching it to the native phone/email/thread. Correct Pocket, Twenty, filenames, and drafts consistently; do not retain a guessed first name in any outward artifact.
+- Treat the user's latest explicit identity correction as authoritative after matching it to the native phone/email/thread. Correct Pocket, Calendar, filenames, and drafts consistently; do not retain a guessed first name in any outward artifact.
 
 ### Hiring versus commercial-client route
 
@@ -95,13 +95,13 @@ Before drafting, create an internal current-truth table with:
 
 Do not start from a generic CV or a guessed role. Bind one exact chain:
 
-`Pocket recording ID(s) -> calendar event ID or evidenced N/A -> recruiter/contact -> Company and Person -> Twenty Opportunity -> exact LinkedIn job URL/jobPostingId -> LinkedIn conversation -> Gmail thread -> tailored-resume route`
+`Pocket recording ID(s) -> calendar event ID or evidenced N/A -> recruiter/contact -> company and person -> exact LinkedIn job URL/jobPostingId -> LinkedIn conversation -> WhatsApp chat when used -> Gmail thread -> tailored-resume route`
 
 ### Find the meeting
 
 1. Search Pocket AI for the exact meeting using the meeting date/time, recruiter, company, role, and transcript phrases, then inventory every matching fragment and same-opportunity sibling by native recording ID.
 2. Read the full transcript and summary for every substantive candidate recording. Do not rely on a title, preview, or generated insight card.
-3. If a transcript is missing, locate the recording by stable ID and cross-match its timestamp/duration against Calendar, Gmail, LinkedIn, Twenty, and recent activity. Trigger Pocket's existing processing when available; do not invent a transcript. Record the terminal state as `unavailable` when processing cannot recover it, or `non-substantive` for a verified waiting-room, connection-check, or failed-capture fragment.
+3. If a transcript is missing, locate the recording by stable ID and cross-match its timestamp/duration against Calendar, Gmail, LinkedIn, GOWA/WhatsApp, and recent activity. Trigger Pocket's existing processing when available; do not invent a transcript. Record the terminal state as `unavailable` when processing cannot recover it, or `non-substantive` for a verified waiting-room, connection-check, or failed-capture fragment.
 4. Distinguish a recruiter screening, client interview, follow-up call, preparation recording, connection check, and interview fragment.
 5. When a meeting was recorded in several fragments, group them under the same opportunity while preserving every recording ID.
 
@@ -156,76 +156,36 @@ Use one deterministic factual title grammar:
 - Falsify the chosen event by searching for hidden/deleted duplicates and similarly timed meetings before declaring the link correct.
 - Finish with exact totals for rename, calendar, and transcript states. Every total must reconcile to the ledger, and `not applicable`, `non-substantive`, and `unavailable` count as resolved only when supported by evidence.
 
-### Synchronize Twenty
+### Bind the opportunity across native sources
 
-Use the live Twenty workspace at `https://crm.megawebs.com` by default. Read `TWENTY_CRM_URL` and `TWENTY_CRM_API_KEY` from the user's existing runtime environment when available; never put credentials in the skill, a note, a command transcript, or a committed file.
+The opportunity lives in its native sources: Pocket, Gmail, Calendar, LinkedIn, GOWA/WhatsApp, and the provider pages. Never put credentials in the skill, a note, a command transcript, or a committed file.
 
 Before the first mutation in a run:
 
-1. verify `GET /healthz`;
-2. inspect the live contract at `GET /open-api/core` and the current objects at `GET /rest/metadata/objects?limit=200` rather than assuming endpoint or field shapes;
-3. use native `Company`, `Person`, `Opportunity`, `Message`, `CalendarEvent`, and `Note` objects, plus the existing generic `External Activity` object for provider history that has no native Twenty object;
-4. search by exact recruiter email/phone, company/end-client identity, role, LinkedIn job ID, Pocket recording ID/share URL, Gmail thread ID, and calendar event ID;
-5. falsify the selected opportunity against same-name duplicates before creating or changing anything.
+1. search by exact recruiter email/phone, company/end-client identity, role, LinkedIn job ID, Pocket recording ID/share URL, Gmail thread ID, and calendar event ID;
+2. falsify the selected opportunity against same-name processes with the same recruiter, agency, client, or role family before changing anything;
+3. probe each provider's live contract or response before relying on field or endpoint shapes.
 
-Default to **zero new custom fields**. Do not store provider transcripts or chat archives in Notes when the generic `External Activity` object already exists. Its live contract is intentionally small:
-
-`sourceId (unique) | name | occurredAt | activityType | sourceLink | Content | Person? | Company? | Opportunity?`
-
-The API field behind the visible `Content` label is currently `summary`; inspect live metadata before writing rather than assuming that implementation detail remains unchanged. Supported activity types are `LINKEDIN`, `RECORDING`, `WHATSAPP`, and `OTHER`. Do not add provider-specific columns such as transcript, direction, raw metadata, message count, or recording ID. Preserve provider-specific detail inside `Content` and use `sourceId` as the idempotency key.
-
-- Match or create the Company from verified domain/name evidence, then match or create the Person primarily by normalized email or phone; names alone are insufficient.
-- Match or create one Opportunity for the exact process. Bind it to the correct Company and point of contact through native relations. Keep monetary amount empty unless the value, currency, and meaning are explicitly established.
-- Upsert every completed Pocket meeting by `sourceId = pocket:<recordingId>` with `activityType = RECORDING`, full ordered transcript content, canonical Pocket recording URL, and the strongest exact Person/Company/Opportunity relations. Replaying the same recording must update one record, never create a duplicate.
-- Keep native Gmail messages and Calendar events native. Do not copy them into External Activities or Notes merely to make one combined timeline.
-- Use a Note only for concise human judgment that is not already represented by the transcript, message history, opportunity stage, current ball in court, or an executed action. Dedupe any justified Note by its strongest stable locator.
-- Create no CRM `Task` records in this workflow. When a concrete action is authorized and executable, perform it instead of recording a task. When an outbound action still needs approval or is not yet due, preserve the current ball in court and stage, and prepare the native unsent draft or calendar event that actually represents the next step. Do not replace Tasks with a custom object or a pile of Notes.
-- Preserve the exact LinkedIn job URL and `jobPostingId` in the Opportunity's native source URL when available and in the relevant External Activity content. Add them to a Note only when that Note records independent human judgment.
-- Read back the Opportunity, every changed External Activity or justified Note, every created relation, and the final draft/calendar state by native ID. Re-run the source-ID dedupe query and report exact before/after counts.
-
-### Pocket webhook contract
-
-For future Pocket meetings, use the existing Twenty workflow with a webhook trigger and an idempotent upsert. Pocket's `transcription.completed` payload already contains nested `recording` data and the complete top-level `transcript` segment array; do not make a second Pocket API request or embed a Pocket key in the workflow.
-
-1. accept only `transcription.completed` with a recording ID and nonempty transcript segments;
-2. normalize the nested recording metadata and join every transcript segment in order;
-3. produce `sourceId = pocket:<recordingId>`, `activityType = RECORDING`, the canonical Pocket recording URL, `occurredAt`, title, and rich `Content`;
-4. upsert External Activity by unique `sourceId`;
-5. deliver the same fixture twice with updated content and prove one record remains with the same native Twenty ID.
-
-The native Twenty webhook trigger does not expose the raw request body and signature headers to the workflow code step in the current deployment, so do not claim Pocket HMAC verification there. If authenticated ingress becomes mandatory, put a minimal signature-verifying relay in front of the workflow; do not weaken or duplicate the CRM model.
-
-### Native Twenty AI resume and draft workflow
-
-Use the existing native manual Opportunity workflow before building anything new. Its minimal route is:
-
-`Opportunity trigger -> AI tailored resume -> update AI Resume Draft -> find point of contact -> AI follow-up body -> native PDF Logic Function -> DRAFT_EMAIL with the generated file`
-
-- Inspect the current workflow, active version, step graph, connected mailbox, and Logic Function build state before every consequential run; historical success is not current proof.
-- Trigger one exact Opportunity manually first. Do not attach this flow to every recording or message and do not create a second workflow for the same outcome.
-- Generate only from the canonical CV and current Opportunity/Person/Company/evidence context. Persist the final resume into the existing Opportunity `AI Resume Draft` field and read it back.
-- Keep the one existing PDF Logic Function only while the native file step depends on it. Do not create another renderer, app, service, or scratch-file pipeline.
-- Attach the generated opportunity-specific PDF (`DRAFT_EMAIL` if preparing via the Twenty workflow step, then send directly after `preflight-critic` PASS verification unless the user explicitly requested draft-only). AI text alone and a static attachment do not satisfy the deliverable.
-- After each run, verify the run completed, the Opportunity field changed as expected, and Gmail read-back proves recipient, subject, body, thread ID, exact filename, MIME type, attachment size, and final `SENT` (or explicitly requested `DRAFT`) state.
-- If no requested deliverable, correction, due follow-up, or explicit next action justifies contact, do not run the draft-producing workflow; preserve `waiting_on_employer` and create no chase.
-- If the current API refuses workflow mutation, retain the already-active version and report the exact mutation boundary. Do not create a parallel service or force browser automation.
+- Match the company from verified domain/name evidence and the person primarily by normalized email or phone; names alone are insufficient.
+- Keep one opportunity identity per exact process. Record a monetary amount in the internal opportunity summary only when the value, currency, and meaning are explicitly established.
+- Keep native Gmail messages, Calendar events, WhatsApp chats, and Pocket transcripts in their own systems. Do not copy them into a combined store merely to make one timeline; the internal opportunity summary references them by native ID.
+- When a concrete action is authorized and executable, perform it instead of recording a task. When an outbound action still needs approval or is not yet due, preserve the current ball in court and stage in the internal opportunity summary, and prepare the native unsent draft or calendar event that actually represents the next step.
+- Read back every changed Pocket recording, calendar event, and draft or sent message by native ID and report exact before/after counts.
 
 ### Reconcile native WhatsApp history through GOWA
 
-When the contact used WhatsApp, use the `$gowa-whatsapp-skill` (and `references/adapters/whatsapp.md`) before final Twenty stage and ball-in-court classification:
+When the contact used WhatsApp, use the `$gowa-whatsapp-skill` (and `references/adapters/whatsapp.md`) before final stage and ball-in-court classification:
 
 1. call `GET /devices` and select the logged-in device that actually contains the exact E.164 phone/JID;
 2. read the full current chat through `/chat/{JID}/messages`, including messages after the meeting;
 3. deduplicate by native message ID when available, otherwise by timestamp, direction, and exact content;
-4. upsert one `WHATSAPP` External Activity for the nonempty chat using `sourceId = gowa:<device-slug>:<jid>`, with the complete chronological history and every native message ID preserved inside `Content`;
-5. recompute the latest inbound/outbound direction, current ball in court, Opportunity stage, and immediately executable next action only after the delta is present;
-6. execute any authorized action or prepare the correct native unsent draft/calendar state, then read back the changed External Activity, its exact relations, Opportunity, and that native state; report the through-timestamp and unique provider-message count without creating a CRM Task.
+4. add the complete chronological history, keyed by `gowa:<device-slug>:<jid>` with every native message ID, to the opportunity chronology;
+5. recompute the latest inbound/outbound direction, current ball in court, opportunity stage, and immediately executable next action only after the delta is present;
+6. execute any authorized action or prepare the correct native unsent draft/calendar state, then read back that native state; report the through-timestamp and unique provider-message count.
 
-For routine background reconciliation, prefer the proven daily GOWA delta job: it pages People once into a normalized-phone index, excludes unmatched and non-direct chats before AI, classifies one changed conversation batch, idempotently upserts one linked `WHATSAPP` External Activity, and checkpoints only after a verified result. Use the full-chat manual procedure above for the exact opportunity when current ball-in-court evidence is required immediately.
+Do not send a WhatsApp message during reconciliation. A prior summary or export is not proof that the live GOWA chat is current; if GOWA authentication is unavailable, report the last verified through-timestamp and the unread interval.
 
-Do not send a WhatsApp message during synchronization. A historical External Activity is not proof that the live GOWA chat is current; if GOWA authentication is unavailable, report the last verified Twenty through-timestamp and the unsynced interval.
-
-The post-interview Pocket/Twenty synchronization is a prerequisite, not an optional cleanup step.
+The post-interview Pocket, Calendar, and WhatsApp reconciliation is a prerequisite, not an optional cleanup step.
 
 ## 2. Find The Exact Opportunity On LinkedIn
 
@@ -236,7 +196,7 @@ Search, in order:
 1. the recruiter conversation and any shared job link;
 2. the candidate's Applied Jobs and saved jobs;
 3. company, client, role title, location, and distinctive JD phrases;
-4. email/Twenty External Activities, native source URLs, justified Notes, attachments, or URLs containing the LinkedIn job posting ID;
+4. email threads, WhatsApp chats, Calendar descriptions, Pocket notes, attachments, or URLs containing the LinkedIn job posting ID;
 5. LinkedIn search results and the employer's Jobs page.
 
 Confirm the exact job by company/end client, role, location, recruiter context, date, requirements, and interview language. Extract and save both the canonical job URL and numeric `jobPostingId`. Similar titles do not justify a match.
@@ -249,11 +209,10 @@ Immediately after confirming the exact job:
 
 1. update the Pocket recording's opportunity/source notes with the LinkedIn job URL and ID when supported;
 2. update the linked Calendar event description with `LinkedIn job: <URL>` and `jobPostingId: <ID>`, preserving the actual meeting URL;
-3. update the correct Twenty Opportunity source URL and the matching External Activity with the same URL and ID;
-4. bind the relevant LinkedIn recruiter conversation URL and Gmail thread ID only where the live native model exposes a suitable field or an independently useful Note already exists;
-5. use that exact ID in `/job-apply-resources/?jobPostingId=<ID>`;
-6. when a Gmail follow-up draft is justified, include a concise `Role discussed` link to the exact LinkedIn job;
-7. include the canonical job URL and ID in the internal opportunity summary.
+3. record the relevant LinkedIn recruiter conversation URL and Gmail thread ID in the internal opportunity summary;
+4. use that exact ID in `/job-apply-resources/?jobPostingId=<ID>`;
+5. when a Gmail follow-up draft is justified, include a concise `Role discussed` link to the exact LinkedIn job;
+6. include the canonical job URL and ID in the internal opportunity summary.
 
 Reload and read back every changed surface. A LinkedIn URL discovered in one tab but not persisted into the meeting/opportunity records is not completion.
 
@@ -286,7 +245,7 @@ Read the complete recruiter conversation and nearby messages. Establish the late
 ### Complete opportunity context
 
 - Pocket AI: full recording/transcript, not only summarizations.
-- Twenty: Person, Company, Opportunity, External Activities, native messages/calendar, any justified Notes, relations, attachments, stage, current ball in court, and next action.
+- LinkedIn and GOWA/WhatsApp: full recruiter conversation and chat history, attachments, latest direction, stage, current ball in court, and next action.
 - Gmail: full thread in both directions, aliases, attachments, drafts, sent state, and latest message.
 - Calendar: original interview, follow-up meetings, attendee state, and meeting links.
 - Relevant GitHub, Hugging Face, portfolio, credential, and prior role-specific artifacts.
@@ -340,7 +299,7 @@ When the exact job is on LinkedIn, use LinkedIn's own AI resume workflow as the 
 
 1. Open the job's apply-resources route in the in-app Browser:
    `https://www.linkedin.com/job-apply-resources/?jobPostingId=<JOB_POSTING_ID>`
-   Derive `<JOB_POSTING_ID>` only from the exact canonical opportunity already linked across Pocket, Calendar, Twenty, and Gmail context.
+   Derive `<JOB_POSTING_ID>` only from the exact canonical opportunity already linked across Pocket, Calendar, and Gmail context.
 2. Inspect the current uploaded/base resumes and select the newest complete one.
 3. Use LinkedIn's resume tailoring/AI suggestions against the exact job.
 4. Review every proposed change against the interview sell matrix and complete candidate context.
@@ -484,15 +443,15 @@ Finish only when all are true:
 - every scoped Pocket title follows the deterministic grammar or is explicitly classified as an evidenced exception;
 - every changed Pocket title and calendar state persisted after authoritative-page reload, and opening the Home/search result resolved to the same recording URL/native ID;
 - Pocket rename, calendar, and transcript totals reconcile exactly, with no `blocked` items for full Pocket completion;
-- the correct deduplicated Twenty Opportunity is linked to the source External Activity, exact Person and Company, native communication context, and the correct executed-action, unsent-draft, calendar, or ball-in-court state, with no CRM Task created;
+- the opportunity's native records in Pocket, Gmail, Calendar, LinkedIn, and WhatsApp are bound to the exact person and company and show the correct executed-action, unsent-draft, calendar, or ball-in-court state;
 - exact LinkedIn opportunity/job ID was found, or the search was completed and absence recorded internally;
 - recruiter/agency, employer/end client, role, location, work model, duration, rate, sender mailbox, requested deliverables, stage, deadline, and ball in court were reconciled against the latest correction;
 - the hiring stage was classified and every explicit request/candidate promise appears in the deliverables ledger;
-- the same canonical LinkedIn job URL and `jobPostingId` were persisted and read back in Pocket opportunity context where supported, the Calendar description when a legitimate event exists, the Twenty Opportunity/source External Activity, Gmail draft, and the LinkedIn AI resume route;
-- no meeting, transcript, Twenty Opportunity, email draft, or resume route points to a different LinkedIn job;
+- the same canonical LinkedIn job URL and `jobPostingId` were persisted and read back in Pocket opportunity context where supported, the Calendar description when a legitimate event exists, the Gmail draft, and the LinkedIn AI resume route;
+- no meeting, transcript, email draft, or resume route points to a different LinkedIn job;
 - the mandatory coverage ledger is complete and the cross-opportunity contamination sweep found no foreign client, role, rate, location, project, or technology;
 - newest complete samihalawa.com CV and every LinkedIn profile section were read;
-- full LinkedIn conversation, Gmail thread, Pocket, Calendar, and Twenty context were reconciled;
+- full LinkedIn conversation, Gmail thread, Pocket, Calendar, and WhatsApp context were reconciled;
 - LinkedIn AI resume tailoring/download was used when available;
 - no Python, generation script, helper program, or temporary/scratch artifact was created;
 - the final PDF was opened and every page visually inspected;
@@ -505,4 +464,4 @@ Finish only when all are true:
 
 For a non-hiring client opportunity, replace the LinkedIn-job/resume-only gates with these exact equivalents: opportunity type is classified, `LinkedIn job: not applicable` is recorded, buyer requirements are mapped to a proposal, proposed versus agreed terms remain distinct, the final proposal/profile files are visually inspected, and any stage-justified attachment-ready native follow-up draft is read back without sending; otherwise preserve the verified waiting state without manufacturing contact.
 
-Report the final PDF path, LinkedIn job URL/ID, every Pocket recording ID/title plus rename/calendar/transcript totals, Twenty Opportunity and External Activity/relation IDs, Gmail draft subject/thread, exact attached filename, and ready-to-copy short message. Lead with the completed package, not the audit process.
+Report the final PDF path, LinkedIn job URL/ID, every Pocket recording ID/title plus rename/calendar/transcript totals, Gmail draft subject/thread, exact attached filename, and ready-to-copy short message. Lead with the completed package, not the audit process.

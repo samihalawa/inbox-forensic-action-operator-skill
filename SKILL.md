@@ -7,7 +7,7 @@ description: This skill should be used for evidence-first, source-complete inbox
 
 ## Mission
 
-Recover current truth for each in-scope entity, its next actor, and authorized action. Reconcile Gmail/Apple Mail, CRM, LinkedIn, WhatsApp, ATS, recordings, documents, provider state, and Calendar (when scheduling or meeting verification is explicitly requested) without merging distinct entities or proof layers.
+Recover current truth for each in-scope entity, its next actor, and authorized action. Reconcile Gmail/Apple Mail, LinkedIn, WhatsApp, ATS, recordings, documents, provider state, TenderLoop for tenders, and Calendar (when scheduling or meeting verification is explicitly requested) without merging distinct entities or proof layers.
 
 For recruiting, prefer a decision-complete written package over unnecessary introductory meetings while preserving substantive or required conversations.
 
@@ -15,7 +15,7 @@ For recruiting, prefer a decision-complete written package over unnecessary intr
 
 Load [Career And Opportunity Context Graph](references/context-graph.md) for every recruiter, employer, client, job, application, interview, meeting, or follow-up. Load [Opportunity Overlay](references/overlays/opportunity.md) for career or commercial work and [Post-Interview Opportunity Module](references/post-interview-workflow.md) after a call or interview.
 
-Reconstruct the complete chronology from canonical CRM when accessible and in scope, then full Gmail threads including Sent and Drafts, Calendar (when scheduling or meeting verification is explicitly requested), native LinkedIn conversations and Contact info, ATS/provider state, WhatsApp, recordings, prior artifacts, and relevant task history. Search both directions and every verified alias. A user correction outranks an older inference until newer primary evidence supersedes it. A newest-message preview, unread flag, digest, draft, stale CRM stage, assistant summary, or claimed send never decides current state alone.
+Reconstruct the complete chronology from full Gmail threads including Sent and Drafts, Calendar (when scheduling or meeting verification is explicitly requested), native LinkedIn conversations and Contact info, ATS/provider state, WhatsApp, recordings, prior artifacts, and relevant task history. Search both directions and every verified alias. A user correction outranks an older inference until newer primary evidence supersedes it. A newest-message preview, unread flag, digest, draft, stale tracker label, assistant summary, or claimed send never decides current state alone.
 
 Classify each entity as `user owes`, `other side owes`, `scheduled`, `completed`, `submitted/under review`, `stale-escalate`, `dormant`, `closed`, `duplicate-superseded`, or `unresolved`. Drafted is not sent; sent is not delivered; an invite is not accepted or attended; a generated PDF is not attached; recruiter interest is not client submission.
 
@@ -31,7 +31,7 @@ Freeze `entities + discovery/output scope + window + exclusions + authority + pr
 
 In explicit read-only `audit`, do not create drafts, send, book, submit, or write. Never create incidental `.py`, `.mjs`, `.sh`, `.txt`, `.json`, or intermediate `.html` scratch files anywhere—run all enumerations, classifications, and Chrome `data:text/html;base64,...` PDF renders strictly inline in memory and write only the requested final deliverables. Reuse supported account access under current authority; do not let an older recipe revoke authorized authentication or evident fixes. A failed route is not an empty source: inventory current capabilities, try viable read-only alternatives, classify the failure origin, and continue safe actions the missing source cannot reverse.
 
-Select the matching [Audit Recipe](references/audit-recipes.md): `coverage`, `entity-status`, `attention`, `email-triage-report`, `delivery`, or `recovery`. When the request says `all`, `every`, `fully`, or equivalent, exhaust the complete bounded discovery corpus before relevance filtering; combine `coverage` with the action recipe and never promote a sample to global coverage. Load only the needed adapters: [Email](references/adapters/email.md), [CRM](references/adapters/crm.md), [Meetings](references/adapters/meetings.md), [WhatsApp](references/adapters/whatsapp.md), [Forms](references/adapters/forms.md), and [LinkedIn Export](references/adapters/linkedin-export.md).
+Select the matching [Audit Recipe](references/audit-recipes.md): `coverage`, `entity-status`, `attention`, `email-triage-report`, `delivery`, or `recovery`. When the request says `all`, `every`, `fully`, or equivalent, exhaust the complete bounded discovery corpus before relevance filtering; combine `coverage` with the action recipe and never promote a sample to global coverage. Load only the needed adapters: [Email](references/adapters/email.md), [Meetings](references/adapters/meetings.md), [WhatsApp](references/adapters/whatsapp.md), [Forms](references/adapters/forms.md), and [LinkedIn Export](references/adapters/linkedin-export.md).
 
 ## Complete Email Triage & Report Bundle
 
@@ -45,11 +45,11 @@ For recent cross-app/cross-CLI reconstruction, use Computer History and, when av
 
 ## Opportunity Truth Audit & Massive Ingestion
 
-For `Opportunity Truth Audit` in [Audit Recipes](references/audit-recipes.md) (what matters most, misses, work effectiveness, closest cash, or 72h+7d review), also load [Email](references/adapters/email.md), [CRM](references/adapters/crm.md), [Meetings](references/adapters/meetings.md), [Opportunity Overlay](references/overlays/opportunity.md), and [Core Evidence Model](references/core-evidence-model.md). When Twenty is accessible, load `$twenty-crm-best-practices`, probe its contract, and seed entity state before reconciling newer native evidence.
+For `Opportunity Truth Audit` in [Audit Recipes](references/audit-recipes.md) (what matters most, misses, work effectiveness, closest cash, or 72h+7d review), also load [Email](references/adapters/email.md), [Meetings](references/adapters/meetings.md), [Opportunity Overlay](references/overlays/opportunity.md), and [Core Evidence Model](references/core-evidence-model.md). Seed entity state from Gmail, Calendar, LinkedIn, GOWA/WhatsApp, the provider pages, and TenderLoop for tenders before reconciling newer native evidence.
 
 **One logical ingestion:** exhaust the bounded message-ID census, hydrate full bodies/threads in batches, reconcile thread IDs and timestamps, and retain the corpus; recover missing slices without restarting successful reads.
 
-Apply [Opportunity Overlay](references/overlays/opportunity.md): employment only at final selection/offer/contracting, other commerce only after concrete advancement; separate public cases, advanced commerce, obligations, early leads, and noncash benefits. Use zero-cost own labour, recover external costs and final steps, and rank cash profit, closeness to money, and preventable loss. Native platforms own status; Twenty coordinates it.
+Apply [Opportunity Overlay](references/overlays/opportunity.md): employment only at final selection/offer/contracting, other commerce only after concrete advancement; separate public cases, advanced commerce, obligations, early leads, and noncash benefits. Use zero-cost own labour, recover external costs and final steps, and rank cash profit, closeness to money, and preventable loss. Native platforms own status; TenderLoop holds the tender record.
 
 ## Stakes Ledger
 
@@ -84,7 +84,7 @@ Canonicalize decisive events with [Core Evidence Model](references/core-evidence
 
 Every source row records identity, route, bounds/order, cursor/range, declared/returned/deduped counts, hydration, coverage (`full`, `partial`, `sampled`, `missing`, `blocked`), failure origin, and proof remaining.
 
-When mutating CRM records, executing an authorized Twenty CRM write-reconciliation, or rendering a CRM/opportunity dashboard, invoke `sami-judge` (`$twenty-crm-sami-judge-skill`) once before closure with scope, counts, outcomes, CRM IDs, claims, and dashboard path. In strictly read-only `audit` or `email-triage-report` without CRM mutations/scope, verify deliverables directly instead.
+Before closure, verify every deliverable and changed record directly at its native layer: scope, counts, outcomes, native IDs, and claims.
 
 Stop only when required sources are reconciled or gapped, every entity has a latest verified event and owner, authorized actions have target readback, and the proof layer is reached; otherwise return `CHECKPOINT`.
 

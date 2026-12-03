@@ -1,6 +1,6 @@
 # Meetings Adapter
 
-Search participant, organization, role, title, event ID, and date across calendar, meeting provider, recordings/transcripts, email, CRM, and messages.
+Search participant, organization, role, title, event ID, and date across calendar, meeting provider, recordings/transcripts, email, LinkedIn, WhatsApp, and messages.
 
 Keep these states separate: proposed, invited, accepted, scheduled, rescheduled, cancelled, no-show, `user_reported_completed`, and completed.
 

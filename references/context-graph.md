@@ -5,37 +5,32 @@ Use this route for a person, recruiter, employer, client, role, application, int
 ## Context-check sequence
 
 1. Resolve every plausible identity from name, email, phone, company, domain, role, requisition, thread, event, and native ID. Keep ambiguous matches separate.
-2. Query the canonical CRM first when accessible, then reconcile the mailbox including Sent and Drafts, Calendar (when scheduling or meeting verification is explicitly requested; omit Google Calendar in inbox-only triage), the full platform/thread history, LinkedIn or ATS state, WhatsApp, recordings, and provider records relevant to the entity.
-3. Read later events that can supersede the apparent state. A draft, unread inbound, stale CRM stage, notification, or prior report never decides the ball-in-court alone.
+2. Reconcile the mailbox including Sent and Drafts, Calendar (when scheduling or meeting verification is explicitly requested; omit Google Calendar in inbox-only triage), the full platform/thread history, LinkedIn or ATS state, WhatsApp, recordings, and provider records relevant to the entity, plus the TenderLoop case for a tender.
+3. Read later events that can supersede the apparent state. A draft, unread inbound, stale tracker label, notification, or prior report never decides the ball-in-court alone.
 4. Classify the narrowest current state and owner: user owes, other side owes, scheduled, completed, submitted/under review, stale-escalate, dormant, closed, duplicate, or unresolved with the exact missing proof.
 5. Immediately before action, repeat the decisive current reads. Execute under existing authority without asking for routine reconfirmation. Read the real result back and make it the new canonical state.
 
 If one source is unavailable, use every other source, preserve the exact gap internally, and continue every action that the missing source cannot reverse. Context-checking is an execution precondition, never a reason to stop.
 
-## Twenty two-wave retrieval
+## Two-wave native retrieval
 
-Do not claim one API call returns a full graph. Probe current metadata and representative records, then use two planned waves:
+Do not claim one search returns a full entity graph. Use two planned waves:
 
-1. resolve seed record IDs;
-2. fan out related reads in parallel and paginate until `pageInfo.hasNextPage` is false.
+1. resolve seed native IDs: email addresses and Gmail thread IDs, Calendar event IDs, LinkedIn profile, conversation, and job URLs, WhatsApp JIDs, Pocket recording IDs, provider case or application IDs, and the TenderLoop case reference for a tender;
+2. fan out related reads in parallel and paginate every source until its native cursor or page token is exhausted.
 
-For a Person, retrieve the profile and Company; Opportunities where the person is point of contact; External Activities; calendar participation and related events; native communications through `messageParticipants -> messages -> messageThreads` and channel associations; and person-targeted Notes, Tasks, Attachments, and Timeline Activities. Inspect linked Companies, Opportunities, events, and External Activities for relevant two-hop context.
+For a person, retrieve every Gmail thread in both directions across verified aliases, Calendar events where the person is organizer or attendee, the full LinkedIn conversation and Contact info, the GOWA chat for each verified phone or JID, Pocket recordings, and provider or ATS records naming the person. Follow the linked company, role, and meetings for relevant two-hop context.
 
-For a Company, retrieve the profile, owner, People, Opportunities, direct External Activities, Notes, Tasks, Attachments, and Timeline Activities. Reach meetings through Opportunities, people's calendar participation, or External Activities. Reach native messages through People.
+For a company, retrieve the verified domain and its people, Gmail threads by domain, roles, requisitions, applications, or engagements on provider pages and LinkedIn, and Calendar events with its attendees. Reach meetings and messages through its people and opportunities.
 
-For an Opportunity, retrieve Company, point of contact, owner, stage, value, close date, External Activities, Calendar Events, Notes, Tasks, Attachments, and Timeline Activities. For each event, retrieve participants, recordings, transcripts, summaries, and relevant linked activity. For each linked person, retrieve native message history.
+For a role, application, or engagement, retrieve the provider or ATS state, the exact LinkedIn job when one exists, the recruiter or client threads, scheduled and completed meetings, requested deliverables, and, for a tender, the TenderLoop case and the portal record. For each linked person, retrieve the native message history.
 
-For a meeting or interview, retrieve direct Calendar Event metadata, participants, cancellation state, linked Opportunity, External Activities, recordings, transcript, summary, audio/video references, and provider occurrence. Retrieve Notes, Tasks, Attachments, and Timeline indirectly through the linked Opportunity or External Activities, and native messages through participants.
+For a meeting or interview, retrieve the Calendar event metadata, participants, cancellation state, conference link, Pocket recordings, transcript, summary, provider occurrence, and the messages that scheduled or followed it.
 
-Always inspect the two communication systems independently:
-
-- native synchronized communications: `messageParticipants -> messages -> messageThreads` plus channel associations;
-- External Activities (`interactions`) for `LINKEDIN`, `WHATSAPP`, `RECORDING`, and `OTHER`.
-
-Do not assume an email, LinkedIn exchange, WhatsApp message, or recording exists in both. Calendar Events do not directly own Notes, Tasks, Attachments, Timeline Activities, or messages. Companies do not directly own meetings or native messages. Query the relevant relations instead of inventing edges.
+Always inspect each communication channel independently: Gmail, LinkedIn, GOWA/WhatsApp, Pocket recordings, and provider messaging. Do not assume an email, LinkedIn exchange, WhatsApp message, or recording exists in more than one channel. Calendar events do not own messages, documents, or provider state; reach those through participants and the opportunity identity. Query the relevant source instead of inventing edges.
 
 ## Unified result
 
 Return or hold one deduplicated chronology tagged with source, native ID, direction, timestamp, and proof layer. Include identity and company/role confirmation; current opportunity or meeting state; requests, promises, decisions, blockers, deadlines, attachments, and next action; and exact checked-but-missing sources.
 
-Never collapse distinct requisitions, roles, people, companies, or channels because names look similar. Never promote CRM acceptance, a draft, a sent claim, an invitation, a provider run status, or an export snapshot beyond the layer it proves.
+Never collapse distinct requisitions, roles, people, companies, or channels because names look similar. Never promote a tracker label, a draft, a sent claim, an invitation, a provider run status, or an export snapshot beyond the layer it proves.

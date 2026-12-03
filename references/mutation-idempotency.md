@@ -35,7 +35,7 @@ For a batch, finish the current entity before the next: newest-state reread, exa
 
 If a mutation times out or returns an ambiguous response, do not retry immediately. Reopen the target and search by action fingerprint, stable ID, recipient, timestamp, and payload. Retry only when same-layer evidence proves the first action did not happen.
 
-## Forms, CRM, Calendar, And Providers
+## Forms, Calendar, And Providers
 
 Before submit/book/update, reopen the live target and verify identity, current state, required fields, dates/timezone, and validation errors. Inspect the final review page/state and never bypass the target's own final confirmation control. Execute when the current request authorizes the exact action or a defined batch containing it; do not reopen that authority for each item. If the target, consequential values, or mutation scope are genuinely absent, request only the missing fact before the affected mutation.
 
@@ -47,4 +47,4 @@ For quota goals, append the result to the canonical tracker only after literal c
 
 ## Delivery Follow-Through
 
-SMTP/API handoff is below delivery. Empty immediate bounce search is only `no bounce observed`. When outcome matters, perform or schedule a delayed provider/thread check. Update CRM/internal state only after external truth is known.
+SMTP/API handoff is below delivery. Empty immediate bounce search is only `no bounce observed`. When outcome matters, perform or schedule a delayed provider/thread check. Update internal state and trackers only after external truth is known.

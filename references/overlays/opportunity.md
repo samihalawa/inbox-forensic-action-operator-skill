@@ -69,10 +69,10 @@ The package supplements rather than replaces the newest operational ask. In the 
 
 - Treat LinkedIn data exports as dated snapshot evidence. Inventory every numbered partition, parse logical CSV records, preserve source row provenance, and sort conversation events by parsed time. An export application row is `export_application_snapshot`, not current receipt, reply, interview, offer, acceptance, or hire; saved jobs and saved answers are weaker, distinct evidence types.
 - Bind each application to raw platform job ID or requisition ID, canonical URL, employer, title, submission timestamp, selected CV, contact details, and literal confirmation. Similar titles or employer names do not deduplicate different requisitions; location mirrors and same-title reposts require an explicit identity decision.
-- Treat tracker rows, CRM opportunities, recruiter threads, calendar events, and ATS records as separate evidence layers. Repair stale internal status only after the source-native latest event is read.
+- Treat tracker rows, recruiter threads, calendar events, and ATS records as separate evidence layers. Repair stale internal status only after the source-native latest event is read.
 - Determine current-message direction before follow-up. Latest inbound plus an unresolved request may justify one tailored response; latest outbound normally means wait unless an explicit deadline has passed. Never send a generic follow-up merely because an application exists.
 - Rank warm human replies, document corrections, scheduled meetings, explicit deadlines, and requested screening information above cold applications. A meeting invite is scheduled, not completed; a recruiter acknowledgement is interest, not an offer.
-- When a wrong CV was sent, preserve the original event, send the correct role-relevant CV in the same thread once, verify the attachment in Sent/thread, and record the correction. Do not erase history or create a second CRM opportunity for the same requisition.
+- When a wrong CV was sent, preserve the original event, send the correct role-relevant CV in the same thread once, verify the attachment in Sent/thread, and record the correction. Do not erase history or create a second opportunity record for the same requisition.
 - Count quota progress from literal native confirmations in the requested cohort. `Apply` clicks, review screens, verification emails, drafts, saved applications, and tracker labels without native proof do not count.
 
 ## Volume Economics (owner, 12 November 2026)

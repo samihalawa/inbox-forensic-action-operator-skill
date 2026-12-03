@@ -24,7 +24,7 @@ Every consequential current-state, value, ranking, or action assertion binds:
 
 `actor/counterparty + organization + opportunity/asset/requisition/case + channel + native ID + event time + source + proof layer`
 
-Do not merge records solely because they share an organization, domain, contact, sender, role title, property description, subject fragment, or CRM lead. Keep distinct applications, requisitions, assets, listings, referrals, and commercial motions separate until an explicit identity link exists.
+Do not merge records solely because they share an organization, domain, contact, sender, role title, property description, subject fragment, or tracker lead. Keep distinct applications, requisitions, assets, listings, referrals, and commercial motions separate until an explicit identity link exists.
 
 Classify a conclusion as one of:
 
@@ -38,7 +38,7 @@ When thread metadata, people, organizations, requisitions, assets, products, pro
 
 ## Numeric Provenance
 
-Attach source, as-of time, and one provenance label to any material amount: `verified transaction`, `counterparty-stated`, `recruiter-stated`, `CRM-recorded`, `asking`, `application amount`, `estimate`, `proposal`, `offer`, `contracted`, `settled`, or `unknown`. Do not rank, sum, or compare unlike labels as though they were realized value.
+Attach source, as-of time, and one provenance label to any material amount: `verified transaction`, `counterparty-stated`, `recruiter-stated`, `tracker-recorded`, `asking`, `application amount`, `estimate`, `proposal`, `offer`, `contracted`, `settled`, or `unknown`. Do not rank, sum, or compare unlike labels as though they were realized value.
 
 ## Proof Ladders
 
@@ -60,7 +60,7 @@ Word unrefreshed notifications as `latest verified notice at <timestamp> says ..
 
 ## Contact Identity
 
-Attribute a phone number, address, JID, or account only after matching it to a verified signature, native contact record, CRM object, or primary thread. Repetition can raise urgency after identity is proven; an unresolved number remains unidentified and cannot inherit a person's opportunity state.
+Attribute a phone number, address, JID, or account only after matching it to a verified signature, native contact record, or primary thread. Repetition can raise urgency after identity is proven; an unresolved number remains unidentified and cannot inherit a person's opportunity state.
 
 ## Meeting Evidence
 

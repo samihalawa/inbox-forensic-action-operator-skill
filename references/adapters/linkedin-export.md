@@ -1,6 +1,6 @@
 # LinkedIn Export Adapter
 
-Use a LinkedIn data export as a dated discovery and reconciliation snapshot. It is not a substitute for current LinkedIn, ATS, email, calendar, or CRM state.
+Use a LinkedIn data export as a dated discovery and reconciliation snapshot. It is not a substitute for current LinkedIn, ATS, email, calendar, or WhatsApp state.
 
 ## Inventory And Parse
 
